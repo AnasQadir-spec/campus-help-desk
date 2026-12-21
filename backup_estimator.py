@@ -57,6 +57,12 @@ else:
 
     print("Storage result: DOES NOT FIT")
     print("Shortfall GB:", round(total_gb - available_gb, 2))
+    
+    # warn if less than 10% space will be left
+free_gb = available_gb - total_gb
+if 0 <= free_gb < available_gb * 0.10:
+    
+    print("Warning: low space")
 
 if transfer_seconds < 60:
 
